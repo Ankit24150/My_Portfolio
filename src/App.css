@@ -13,3 +13,85 @@ button, input, a {
   font: inherit;
 }
 
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 6vw, 76px);
+  width: min(80%, 1280px);
+  min-height: 100vh;
+  margin-inline: auto;
+  background: #000;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 28px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.025) 0 4px,
+    rgba(255, 255, 255, 0.11) 4px 6px
+  );
+}
+
+.app-shell::before {
+  left: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.app-shell::after {
+  right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.app-shell > section,
+.app-shell > footer {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 124px);
+  margin-inline: auto;
+}
+
+.app-shell > section.home,
+.app-shell > section.bento,
+.app-shell > section.pin3d,
+.app-shell > section.cwf,
+.app-shell > section.about,
+.app-shell > section.ct-root,
+.app-shell > footer.footer-container,
+.app-shell > footer.ft-root {
+  background: transparent !important;
+}
+
+.app-shell > section.bento {
+  margin-top: 0;
+  padding-inline: clamp(16px, 3vw, 32px);
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    gap: 40px;
+    width: calc(100% - 24px);
+  }
+
+  .app-shell::before,
+  .app-shell::after {
+    width: 44px;
+  }
+
+  .app-shell > section,
+  .app-shell > footer {
+    width: calc(100% - 88px);
+  }
+}
+
+

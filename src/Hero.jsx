@@ -4,19 +4,18 @@ import Certificate from './hero/certificate.jsx'
 import Project from './hero/project.jsx'
 import AboutMe from './hero/knowaboutme.jsx'
 import ContactSection from './hero/ContactSecition.jsx'
+import Footer from './footer.jsx'
 
 function Hero() {
   return (
     <div className="app-shell">
       <Navbar />
       <Home />
-      <Certificate />
-      <Project />
       <AboutMe />
+      <Project />
+      <Certificate />
       <ContactSection />
-      <footer className="hero-footer">
-        Designed for clarity, performance, and a memorable brand presence.
-      </footer>
+      <Footer />
     </div>
   )
 }
