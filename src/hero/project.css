@@ -8,14 +8,14 @@
 
   background: var(--bg);
   color: var(--text);
-  padding: 60px 48px 120px;
+  padding: 28px 48px 100px;
   font-family: var(--sans);
 }
 
 /* ================= header ================= */
 .cwf-header {
   text-align: center;
-  margin-bottom: 80px;
+  margin-bottom: 52px;
 }
 
 .cwf-eyebrow {

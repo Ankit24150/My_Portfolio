@@ -870,50 +870,73 @@
 }
 
 /* ============ globe / timezone card ============ */
+.bento-card--globe {
+  isolation: isolate;
+  align-items: center;
+  text-align: center;
+  padding: 24px 18px 0;
+  min-height: 340px;
+  justify-content: flex-start;
+}
+
+.bento-card--globe::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -38%;
+  width: 94%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 127, 255, 0.15), transparent 66%);
+  pointer-events: none;
+}
+
+.bento-card--globe:hover {
+  transform: none;
+}
+
+.bento-card--globe .bento-eyebrow {
+  margin-bottom: 8px;
+}
+
+.bento-card--globe .bento-heading {
+  max-width: 280px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
 .globe {
   position: relative;
-  margin-top: auto;
-  width: 100%;
-  aspect-ratio: 1.6 / 1;
+  flex: 0 0 252px;
+  margin-top: 10px;
+  width: 126%;
+  min-height: 252px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
 }
 
-.globe__sphere {
+.earth-globe {
   position: relative;
-  width: 78%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #16161b, #060608 70%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 60px rgba(124, 140, 255, 0.12);
-  overflow: hidden;
+  z-index: 1;
+  width: 84%;
+  height: 100%;
+  min-height: 252px;
+  filter: drop-shadow(0 0 24px rgba(105, 132, 255, 0.24));
 }
 
-.globe__dots,
-.globe__routes {
-  position: absolute;
-  inset: 0;
+.earth-globe canvas {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-.globe__dot {
-  fill: rgba(255, 255, 255, 0.35);
-}
-
-.globe__route {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  opacity: 0.85;
-}
-
 .globe__tag {
   position: absolute;
+  z-index: 2;
   transform: translate(-50%, -50%);
   background: #f2f1ee;
   color: #0a0a0d;
@@ -924,6 +947,32 @@
   padding: 3px 8px;
   border-radius: 4px;
   white-space: nowrap;
+}
+
+.bento-card--globe .globe__tag:nth-of-type(1) {
+  top: 23%;
+  left: 30%;
+}
+
+.bento-card--globe .globe__tag:nth-of-type(2) {
+  top: 63%;
+  left: 58%;
+}
+
+.bento-card--globe .globe__tag:nth-of-type(3) {
+  top: 68%;
+  left: 45%;
+}
+
+.bento-card--globe .globe__tag:nth-of-type(4) {
+  top: 34%;
+  left: 78%;
+}
+
+@media (max-width: 1000px) {
+  .bento-card--globe {
+    min-height: 360px;
+  }
 }
 
 /* ============ uses card ============ */

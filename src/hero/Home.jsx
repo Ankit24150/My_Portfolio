@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Home.css";
 import photo from "../assets/photo.png";
+import EarthGlobe from "./EarthGlobe.jsx";
 
 const TECH_STACK = [
   { name: "React", icon: "⚛️" },
@@ -274,42 +275,12 @@ export default function Home() {
           <h3 className="bento-heading">Based in India, available globally</h3>
  
           <div className="globe">
-            <div className="globe__sphere">
-              <svg viewBox="0 0 300 300" className="globe__dots">
-                {Array.from({ length: 26 }).map((_, row) =>
-                  Array.from({ length: 26 }).map((_, col) => {
-                    const cx = 12 + col * 11.5;
-                    const cy = 12 + row * 11.5;
-                    const dx = cx - 150;
-                    const dy = cy - 150;
-                    if (Math.sqrt(dx * dx + dy * dy) > 148) return null;
-                    return (
-                      <circle
-                        key={`${row}-${col}`}
-                        cx={cx}
-                        cy={cy}
-                        r="1.4"
-                        className="globe__dot"
-                      />
-                    );
-                  })
-                )}
-              </svg>
-              <svg viewBox="0 0 300 300" className="globe__routes">
-                <path
-                  d="M 66 54 C 40 30, 40 70, 66 54"
-                  className="globe__route"
-                />
-                <path d="M 66 54 L 220 84" className="globe__route" />
-                <path d="M 175 210 L 200 190 L 220 84" className="globe__route" />
-              </svg>
-            </div>
+            <EarthGlobe />
  
             {CITIES.map((city) => (
               <span
                 key={city.name}
                 className="globe__tag"
-                style={{ top: city.top, left: city.left }}
               >
                 {city.name}
               </span>

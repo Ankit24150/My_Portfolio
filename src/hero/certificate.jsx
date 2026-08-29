@@ -115,9 +115,7 @@ export default function CertificationsPinned3D() {
             const abs = Math.abs(diff);
 
             const style = {
-              transform: `translateX(${diff * 70}%) translateZ(${
-                -abs * 480
-              }px) rotateY(${diff * -55}deg)`,
+              transform: `translateX(${diff * 70}%) translateZ(${-abs * 480}px) rotateY(${diff * -55}deg)`,
               opacity: 1 - abs,
               pointerEvents: abs < 0.05 ? "auto" : "none",
               zIndex: 10 - Math.round(abs * 10),

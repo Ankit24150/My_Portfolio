@@ -10,7 +10,7 @@
 
   background: var(--bg);
   color: var(--text);
-  padding: 90px 64px;
+  padding: 70px 64px 44px;
   display: grid;
   grid-template-columns: 1.05fr 0.85fr;
   gap: 60px;
