@@ -273,7 +273,7 @@ export default function Home() {
                 images={[photo, photo, photo, photo, photo]}
                 containerWidth={500}
                 containerHeight={290}
-                cardSize={160}
+                cardSize={190}
                 spread={40}
                 rotation={10}
                 arc={0}
