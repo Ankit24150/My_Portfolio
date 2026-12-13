@@ -79,40 +79,47 @@ export default function AboutMe({ photo = Photo }) {
   }, []);
 
   return (
-    <section className="about">
+    <section className="about" id="about">
       <div className="about__text">
         <p className="about__eyebrow">KNOW ABOUT ME</p>
 
         <h2 className="about__heading">
-          Full-Stack Developer and
+          Full-stack developer,
           <br />
-          a little bit of <em>everything</em>
+          building with <em>purpose</em>
         </h2>
 
         <div className="about__body">
           <p>
-            I'm Aayush Bharti, a proactive full-stack developer passionate
-            about creating dynamic web experiences. From frontend to backend,
-            I thrive on solving complex problems with clean, efficient code.
-            My expertise spans React, Next.js, and Node.js, and I'm always
-            eager to learn more.
+            I'm Ankit Patel, a full-stack developer focused on building
+            intelligent, useful products from the ground up. I enjoy turning
+            complex ideas into polished interfaces and dependable systems,
+            working across React, Node.js, databases, and artificial intelligence.
           </p>
           <p>
-            When I'm not immersed in work, I'm exploring new ideas and
-            staying curious. Life's about balance, and I love embracing every
-            part of it.
+            I care about clean code, thoughtful user experiences, and shipping
+            work that solves real problems. I'm always learning, experimenting,
+            and looking for better ways to build.
           </p>
-          <p>I believe in waking up each day eager to make a difference!</p>
+          <p>My goal is simple: create technology that makes a meaningful difference.</p>
         </div>
 
         <div className="about__socials">
-          <a href="#" aria-label="LinkedIn">
+          <a
+            href="mailto:ankitpatel887399@gmail.com"
+            aria-label="Email Ankit Patel"
+          >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" strokeWidth="1.6" />
-              <path d="M7 10v7M7 7.5v.01M11 17v-4.5c0-1.5 1-2.5 2.3-2.5S15 11 15 12.5V17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-          <a href="#" aria-label="GitHub">
+          <a
+            href="https://github.com/Ankit24150"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <path
                 d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.1-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.1.39-1.99 1.03-2.7-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.9-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.71 1.03 1.6 1.03 2.7 0 3.84-2.35 4.68-4.58 4.93.36.31.68.92.68 1.85v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"
@@ -122,15 +129,15 @@ export default function AboutMe({ photo = Photo }) {
               />
             </svg>
           </a>
-          <a href="#" aria-label="X / Twitter">
+          <a href="#book" aria-label="Contact Ankit Patel">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M4 4l16 16M20 4 4 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
         </div>
 
-        <a href="#experience" className="about__more">
-          WORK EXPERIENCE
+        <a href="#work" className="about__more">
+          VIEW MY WORK
           <span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
               <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -151,7 +158,7 @@ export default function AboutMe({ photo = Photo }) {
             <img
               className="about__photo about__photo--sharp"
               src={photo}
-              alt="Aayush Bharti"
+              alt="Ankit Patel"
             />
           </div>
 

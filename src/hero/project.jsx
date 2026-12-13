@@ -1,74 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./project.css";
-import oracledatascience from "../assets/oracledatascience.jpg";
-
-/**
- * IMAGE PATHS — two ways to provide them:
- *
- * 1) Public folder (current setup below):
- *    Put files in  public/projects/keythm-1.png
- *    Reference as  "/projects/keythm-1.png"  (must match exactly, case-sensitive)
- *
- * 2) Imported from src/assets (needed if your images live inside src/):
- *    import keythm1 from "../assets/keythm-1.png";
- *    import keythm2 from "../assets/keythm-2.png";
- *    ... then use  images: [keythm1, keythm2]  instead of string paths.
- *    Vite/CRA cannot resolve a plain string path into src/ — it MUST be imported.
- */
-
-const PROJECTS = [
-  {
-    title: "Keythm",
-    headline:
-      "Keychron meets typing test — every key has its own sound, every stat tracked",
-    description:
-      "A typing test where every key has its own sound. Per-mechanical audio via Web Audio API, four test modes, statistical anti-cheat, and a fully offline PWA — built to make typing feel physical.",
-    features: [
-      "Per-key mechanical audio from a single OGG sprite, sliced per-keystroke via Web Audio API.",
-      "Four modes (timed, word count, quotes, zen) with live WPM, accuracy, and consistency tracking.",
-      "Statistical anti-cheat: 13 checks for bot patterns, AFK gaps, and impossible burst spikes.",
-      "Offline-first PWA — all state in localStorage, Serwist precaching, works without a connection.",
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Drizzle ORM", "Motion.dev"],
-    images: [oracledatascience  , oracledatascience],
-    link: "#",
-    gradient: ["#ff2fa0", "#ffb3e0"],
-  },
-  {
-    title: "Nextdemy",
-    headline:
-      "A monorepo-powered learning platform with real payments, real auth, real content",
-    description:
-      "A full-stack learning platform built as a Turborepo monorepo — course authoring, video delivery, and Stripe-powered checkout, all sharing one type-safe API layer end to end.",
-    features: [
-      "Turborepo monorepo sharing types across the web app, admin dashboard, and API.",
-      "Stripe Checkout + webhooks handling enrollments, refunds, and instructor payouts.",
-      "Role-based auth for students, instructors, and admins with granular route guards.",
-      "Video streaming pipeline with adaptive bitrate and resume-from-last-position.",
-    ],
-    stack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Express.js", "MongoDB"],
-    images: [oracledatascience, oracledatascience],
-    link: "#",
-    gradient: ["#3b5bfd", "#8fb3ff"],
-  },
-  {
-    title: "VentureDen",
-    headline:
-      "Where founders pitch ideas, get instant AI feedback, and get discovered by investors",
-    description:
-      "A pitch platform that pairs founders with instant AI-driven feedback on their decks, then surfaces the strongest ideas to a network of investors browsing by stage and sector.",
-    features: [
-      "AI feedback engine scoring pitch clarity, market size framing, and traction signals.",
-      "Sanity CMS-backed investor directory with saved searches and match alerts.",
-      "Animated deck viewer with slide-by-slide commenting for investor Q&A.",
-      "Turborepo build pipeline shared between the public site and founder dashboard.",
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Sanity CMS", "Tailwind CSS", "Turborepo"],
-    images: [oracledatascience, oracledatascience],
-    link: "#",
-    gradient: ["#22d3ee", "#a5f3fc"],
-  },
-];
+import { PROJECTS } from "../work/projects.js";
 
 function clamp(v, min, max) {
   return Math.min(max, Math.max(min, v));
@@ -336,7 +268,7 @@ function ProjectRow({ project, index }) {
 
 export default function CuratedWorkFinal() {
   return (
-    <section className="cwf">
+    <section className="cwf" id="work">
       <div className="cwf-header">
         <p className="cwf-eyebrow">CASE STUDIES</p>
         <h2 className="cwf-heading">

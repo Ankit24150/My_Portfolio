@@ -374,3 +374,97 @@
   }
   .ft-particles { display: none; }
 }
+
+.ft-root {
+  overflow: hidden;
+  padding-top: clamp(48px, 6vw, 76px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #080809;
+}
+
+.ft-glow,
+.ft-particles {
+  display: none;
+}
+
+.ft-body {
+  max-width: 1400px;
+  padding: 0 clamp(20px, 5vw, 72px) 34px;
+  grid-template-columns: 1.5fr 0.8fr 0.8fr 0.55fr;
+  gap: clamp(22px, 4vw, 56px);
+}
+
+.ft-logo {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-color: rgba(141, 124, 255, 0.3);
+  background: rgba(141, 124, 255, 0.08);
+  color: #c9c0ff;
+}
+
+.ft-tagline {
+  max-width: 28ch;
+  color: rgba(244, 246, 250, 0.48);
+  font-size: 12px;
+}
+
+.ft-email-chip {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.ft-col-title {
+  color: rgba(244, 246, 250, 0.42);
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.ft-list {
+  gap: 8px;
+}
+
+.ft-link {
+  color: rgba(244, 246, 250, 0.7);
+  font-size: 12px;
+}
+
+.ft-social {
+  width: 34px;
+  height: 34px;
+}
+
+.ft-bottom {
+  max-width: 1400px;
+  padding: 16px clamp(20px, 5vw, 72px) 18px;
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 9px;
+}
+
+.ft-watermark {
+  height: clamp(92px, 17vw, 220px);
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.025);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(72px, 16vw, 220px);
+  letter-spacing: -0.07em;
+  line-height: 0.82;
+  text-align: center;
+  user-select: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .ft-body {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .ft-watermark {
+    height: 72px;
+    font-size: 72px;
+  }
+}

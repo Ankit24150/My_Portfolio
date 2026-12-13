@@ -270,3 +270,168 @@
     animation: none;
   }
 }
+
+.credentials {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: clamp(72px, 8vw, 108px) clamp(20px, 5vw, 72px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #080809;
+  color: #f2f1ee;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.credentials__header {
+  margin-bottom: 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.credentials__eyebrow {
+  margin: 0 0 12px;
+  color: rgba(242, 241, 238, 0.48);
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.17em;
+}
+
+.credentials__header h2 {
+  margin: 0;
+  color: #f2f1ee;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.credentials__header h2 em {
+  color: #a080ff;
+  font-weight: 400;
+}
+
+.credentials__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 5px;
+  color: rgba(242, 241, 238, 0.55);
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.credentials__count i,
+.credential-card__issuer i {
+  width: 4px;
+  height: 4px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #8d7cff;
+}
+
+.credentials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.credential-card {
+  position: relative;
+  min-height: 182px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(128, 111, 255, 0.07), transparent 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.credential-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(141, 124, 255, 0.35);
+}
+
+.credential-card__top {
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(242, 241, 238, 0.45);
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.credential-card h3 {
+  max-width: 32ch;
+  margin: 0 0 8px;
+  color: #f1efeb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.credential-card__issuer {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(242, 241, 238, 0.58);
+  font-size: 9px;
+}
+
+.credential-card__description {
+  max-width: 48ch;
+  margin: 0;
+  color: rgba(242, 241, 238, 0.46);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.credential-card__mark {
+  position: absolute;
+  right: 16px;
+  bottom: 13px;
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .credentials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .credentials {
+    padding-block: 64px;
+  }
+
+  .credentials__header {
+    align-items: flex-start;
+  }
+
+  .credentials__count {
+    padding-top: 4px;
+  }
+
+  .credentials__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .credential-card {
+    min-height: 164px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credential-card {
+    transition: none;
+  }
+}

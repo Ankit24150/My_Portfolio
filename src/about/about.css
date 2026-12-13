@@ -1,0 +1,316 @@
+.about-page {
+  --bg: #030303;
+  --text: #f2f1ee;
+  --muted: rgba(242, 241, 238, 0.58);
+  --accent-1: #4b6bff;
+  --accent-2: #d61fc7;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  padding: 32px clamp(24px, 6vw, 88px) 72px;
+}
+
+.about-page__nav {
+  width: min(1180px, 100%);
+  margin: 0 auto 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-page__brand,
+.about-page__back {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.about-page__brand {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.about-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.about-page__back:hover {
+  color: var(--text);
+}
+
+.about-page__intro {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(40px, 6vw, 84px);
+  align-items: center;
+  min-height: min(660px, calc(100vh - 140px));
+}
+
+.about-page__eyebrow {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.about-page__heading {
+  margin: 0 0 34px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.04;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.about-page__heading em {
+  font-style: italic;
+  background: linear-gradient(100deg, var(--accent-1), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-page__bio {
+  max-width: 58ch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.about-page__bio p {
+  margin: 0;
+  color: rgba(242, 241, 238, 0.72);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.about-page__socials {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.about-page__socials a {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: rgba(242, 241, 238, 0.75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.about-page__socials a:hover {
+  color: var(--text);
+  border-color: var(--accent-1);
+  transform: translateY(-2px);
+}
+
+.about-page__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.about-page__more span {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: 0.2s ease;
+}
+
+.about-page__more:hover span {
+  background: var(--accent-1);
+  transform: translateX(3px);
+}
+
+.about-page__visual {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.about-page__stick {
+  width: 22px;
+  height: 260px;
+  margin-top: 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f4f3f0 0 22%, #0c0c0e 22%);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.about-page__frame {
+  position: relative;
+  width: min(430px, 100%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  background: #05050a;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.about-page__frame img {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.05) saturate(1.05);
+}
+
+.about-page__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 34px 34px;
+  pointer-events: none;
+}
+
+.about-page__glow {
+  position: absolute;
+  inset: -2px;
+  z-index: 4;
+  border-radius: 34px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-1), transparent 40%, transparent 60%, var(--accent-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.about-page__details {
+  width: min(1180px, 100%);
+  margin: 48px auto 0;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  grid-template-columns: 0.4fr 0.6fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about-page__details h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+}
+
+.about-page__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.about-page__skills span {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 10px 16px;
+  color: rgba(242, 241, 238, 0.78);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+
+@media (max-width: 980px) {
+  .about-page {
+    padding-inline: 24px;
+  }
+
+  .about-page__intro {
+    grid-template-columns: 1fr;
+    padding-top: 24px;
+  }
+
+  .about-page__stick {
+    display: none;
+  }
+
+  .about-page__visual {
+    order: -1;
+  }
+
+  .about-page__frame {
+    width: min(520px, 100%);
+  }
+
+  .about-page__details {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page__skills {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-page {
+    padding: 18px 16px 48px;
+  }
+
+  .about-page__nav {
+    margin-bottom: 18px;
+  }
+
+  .about-page__back {
+    font-size: 10px;
+  }
+
+  .about-page__heading {
+    font-size: clamp(38px, 12vw, 52px);
+  }
+
+  .about-page__frame {
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

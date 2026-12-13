@@ -16,6 +16,7 @@
   gap: 60px;
   align-items: start;
   font-family: var(--sans);
+  scroll-margin-top: 24px;
 }
 
 /* ================= text column ================= */

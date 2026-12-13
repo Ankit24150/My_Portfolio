@@ -1,0 +1,88 @@
+.bounce-cards {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--container-width));
+  height: var(--container-height);
+  margin: 0 auto;
+  perspective: 1000px;
+  touch-action: pan-y;
+}
+
+.bounce-cards__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-size);
+  height: var(--card-size);
+  box-sizing: border-box;
+  padding: var(--border-width);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: var(--card-radius);
+  background: var(--border-color);
+  opacity: 0;
+  transform: var(--card-rest-transform);
+  transition:
+    transform var(--transition-duration) var(--transition-easing),
+    box-shadow var(--transition-duration) ease;
+  animation:
+    bounceCardsEnter 650ms var(--transition-easing) var(--animation-delay) both;
+}
+
+.bounce-cards__card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: calc(var(--card-radius) - var(--border-width));
+  object-fit: cover;
+  user-select: none;
+}
+
+.bounce-cards--shadow .bounce-cards__card {
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+}
+
+.bounce-cards--shadow .bounce-cards__card--active {
+  box-shadow: 0 25px 42px rgba(0, 0, 0, 0.5);
+}
+
+.bounce-cards--entered .bounce-cards__card {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes bounceCardsEnter {
+  0% {
+    opacity: 0;
+    transform: var(--card-start-transform);
+  }
+
+  72% {
+    opacity: 1;
+    transform: var(--card-bounce-transform);
+  }
+
+  100% {
+    opacity: 1;
+    transform: var(--card-rest-transform);
+  }
+}
+
+@media (max-width: 640px) {
+  .bounce-cards {
+    height: min(var(--container-height), 260px);
+  }
+
+  .bounce-cards__card {
+    width: min(var(--card-size), 126px);
+    height: min(var(--card-size), 126px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bounce-cards__card {
+    transition: none;
+    animation: none;
+    opacity: 1;
+  }
+}

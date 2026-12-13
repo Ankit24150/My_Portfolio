@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./Home.css";
 import photo from "../assets/photo.png";
 import EarthGlobe from "./EarthGlobe.jsx";
+import BounceCards from "./BounceCards.jsx";
 
 const TECH_STACK = [
   { name: "React", icon: "⚛️" },
@@ -29,13 +30,92 @@ const CITIES = [
   { name: "DUBAI", top: "68%", left: "48%" },
   { name: "TOKYO", top: "26%", left: "82%" },
 ];
- 
+
+const KEYBOARD_ROWS = [
+  [
+    { id: "esc", label: "esc", size: "modifier" },
+    ..."1234567890".split("").map((label) => ({ id: label, label })),
+    { id: "backspace", label: "⌫", size: "wide" },
+  ],
+  [
+    { id: "tab", label: "tab", size: "modifier" },
+    ..."QWERTYUIOP".split("").map((label) => ({ id: label, label })),
+    { id: "backslash", label: "\\", size: "modifier" },
+  ],
+  [
+    { id: "caps", label: "caps", size: "modifier" },
+    ..."ASDFGHJKL".split("").map((label) => ({ id: label, label })),
+    { id: "enter", label: "enter", size: "wide" },
+  ],
+  [
+    { id: "left-shift", label: "shift", size: "wide" },
+    ..."ZXCVBNM".split("").map((label) => ({ id: label, label })),
+    { id: "right-shift", label: "shift", size: "wide" },
+  ],
+  [
+    { id: "left-ctrl", label: "ctrl", size: "modifier" },
+    { id: "fn", label: "fn", size: "modifier" },
+    { id: "left-alt", label: "alt", size: "modifier" },
+    { id: "space", label: "", size: "space" },
+    { id: "right-alt", label: "alt", size: "modifier" },
+    { id: "right-ctrl", label: "ctrl", size: "modifier" },
+  ],
+];
 
 export default function Home() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [pointer, setPointer] = useState({ x: 50, y: 50 });
+  const [hoveredKey, setHoveredKey] = useState(null);
+  const keyboardRef = useRef(null);
+  const lastKeyboardKey = useRef(null);
+  const audioContext = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioContext.current) {
+        void audioContext.current.close();
+        audioContext.current = null;
+      }
+    };
+  }, []);
+
+  const playKeyTick = () => {
+    const AudioContextConstructor = window.AudioContext;
+    if (!AudioContextConstructor) return;
+
+    const context = audioContext.current ?? new AudioContextConstructor();
+    audioContext.current = context;
+
+    const playTick = () => {
+      const now = context.currentTime;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(1050, now);
+      oscillator.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+      gain.gain.setValueAtTime(0.035, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + 0.05);
+    };
+
+    if (context.state === "suspended") {
+      void context.resume().then(playTick, (error) => {
+        console.error("Could not resume keyboard hover audio.", error);
+      });
+      return;
+    }
+
+    playTick();
+  };
 
   const handleMove = (event) => {
+    if (event.target.closest(".home__lead-aside")) return;
+
     const rect = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width - 0.5;
     const py = (event.clientY - rect.top) / rect.height - 0.5;
@@ -44,173 +124,255 @@ export default function Home() {
     setPointer({ x: (px + 0.5) * 100, y: (py + 0.5) * 100 });
   };
 
+  const handleKeyboardMove = (event) => {
+    const keyboard = keyboardRef.current;
+    const bounds = keyboard?.getBoundingClientRect();
+
+    if (
+      !keyboard ||
+      !bounds ||
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    ) {
+      lastKeyboardKey.current = null;
+      setHoveredKey(null);
+      return;
+    }
+
+    let closestKey = null;
+    let closestDistance = Infinity;
+
+    keyboard.querySelectorAll(".home__keyboard-key").forEach((key) => {
+      const rect = key.getBoundingClientRect();
+      const dx = event.clientX - (rect.left + rect.width / 2);
+      const dy = event.clientY - (rect.top + rect.height / 2);
+      const distance = dx * dx + dy * dy;
+
+      if (distance < closestDistance) {
+        closestKey = key;
+        closestDistance = distance;
+      }
+    });
+
+    const nextKey = closestKey?.dataset.key;
+    if (!nextKey || lastKeyboardKey.current === nextKey) return;
+
+    lastKeyboardKey.current = nextKey;
+    setHoveredKey(nextKey);
+    playKeyTick();
+  };
+
+  const handleKeyboardLeave = () => {
+    lastKeyboardKey.current = null;
+    setHoveredKey(null);
+  };
+
   const handleLeave = () => {
     setTilt({ x: 0, y: 0 });
     setPointer({ x: 50, y: 50 });
+    handleKeyboardLeave();
+  };
+
+  const handleInternalNavigation = (event) => {
+    event.preventDefault();
+    const destination = new URL(event.currentTarget.href, window.location.href);
+    const nextLocation = `${destination.pathname}${destination.search}${destination.hash}`;
+    const currentLocation = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+    if (nextLocation !== currentLocation) {
+      window.history.pushState({}, "", nextLocation);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
   };
 
   return (
     <>
-    <section className="home" onMouseMove={handleMove} onMouseLeave={handleLeave}>
-      <div className="home__ambient home__ambient--one" />
-      <div className="home__ambient home__ambient--two" />
-
-      <div
-        className="home__panel"
-        style={{
-          transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          "--pointer-x": `${pointer.x}%`,
-          "--pointer-y": `${pointer.y}%`,
-        }}
+      <section
+        className="home"
+        id="home"
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
       >
-        {/* top glow badge */}
-        <a href="#" className="home__badge">
-          <span className="home__badge-new">Working Project</span>
-          <span className="home__badge-text">VisionGuard — AI-Based Crime Detection System</span>
-          <svg
-            className="home__badge-arrow"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <path
-              d="M9 6l6 6-6 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </a>
+        <div className="home__ambient home__ambient--one" />
+        <div className="home__ambient home__ambient--two" />
 
-        {/* headline */}
-        <h1 className="home__title">
-         Crafting <em>Intelligent</em>  Applications.
-        </h1>
-        <p className="home__subtitle">Full Stack Development • Artificial Intelligence • Cloud Computing</p>
+        <div
+          className="home__panel"
+          style={{
+            transform: `perspective(1600px) rotateX(${tilt.x * 0.18}deg) rotateY(${tilt.y * 0.18}deg)`,
+            "--pointer-x": `${pointer.x}%`,
+            "--pointer-y": `${pointer.y}%`,
+          }}
+        >
+          <div className="home__topline">
+            <span><i /> ANKIT PATEL <b>/</b> PORTFOLIO</span>
+            <a href="/work" onClick={handleInternalNavigation}>
+              SELECTED WORK <span aria-hidden="true">↗</span>
+            </a>
+          </div>
 
-        {/* intro line with avatar */}
-        <div className="home__intro">
-          <span>Hello, I'm Ankit Patel</span>
-          <span className="home__avatar">
-            <img src={photo} alt="Ankit Patel" />
-          </span>
-          <span>a Full Stack Developer/AI</span>
-        </div>
+          <div className="home__lead">
+            <div className="home__lead-copy">
+              <p className="home__eyebrow">FULL-STACK DEVELOPER <span>·</span> AI BUILDER</p>
+              <h1 className="home__title">
+                Crafting intelligent
+                <br />
+                <em>applications.</em>
+              </h1>
+              <p className="home__subtitle">
+                I turn complex ideas into useful, carefully crafted web experiences.
+              </p>
+            </div>
 
-        {/* actions */}
-        <div className="home__actions">
-          <button className="home__cta" type="button">
-            <span>Let's Connect</span>
-            <span className="home__cta-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M5 12h14M13 6l6 6-6 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </button>
+            <aside
+              className="home__lead-aside"
+              aria-label="Featured project: Keythm"
+              onMouseMove={handleKeyboardMove}
+              onMouseLeave={handleKeyboardLeave}
+            >
+              <div
+                className="home__keyboard"
+                aria-hidden="true"
+                ref={keyboardRef}
+              >
+                {KEYBOARD_ROWS.map((row, rowIndex) => (
+                  <div className="home__keyboard-row" key={rowIndex}>
+                    {row.map((key) => (
+                      <span
+                        className={`home__keyboard-key${hoveredKey === key.id ? " is-active" : ""}`}
+                        data-key={key.id}
+                        data-size={key.size}
+                        key={key.id}
+                      >
+                        {key.label}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <a
+                className="home__featured"
+                href="/work"
+                onClick={handleInternalNavigation}
+              >
+                <span className="home__featured-mark"><i /></span>
+                <span>
+                  <small>RECENTLY BUILT</small>
+                  <strong>Keythm — typing, reimagined</strong>
+                </span>
+                <b aria-hidden="true">↗</b>
+              </a>
+            </aside>
+          </div>
 
-          <a href="mailto:ankitpatel887399@gmail.com" className="home__email">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <rect
-                x="9"
-                y="9"
-                width="12"
-                height="12"
-                rx="2"
-                stroke="currentColor"
-                strokeWidth="1.6"
+          <div className="home__showcase">
+            <div className="home__portrait-gallery">
+              <BounceCards
+                images={[photo, photo, photo, photo, photo]}
+                containerWidth={500}
+                containerHeight={290}
+                cardSize={160}
+                spread={40}
+                rotation={10}
+                arc={0}
+                pushDistance={44}
+                hoverScale={1.06}
+                bounciness={0.6}
+                animationDelay={0.5}
+                animationStagger={0.06}
+                borderWidth={5}
+                borderColor="#ffffff"
+                radius={25}
+                shadow
+                enableHover
               />
-              <path
-                d="M5 15V5a2 2 0 0 1 2-2h10"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              />
-            </svg>
-            <span>ankitpatel887399@gmail.com</span>
-          </a>
+              <p className="home__portrait-caption">
+                <span>AN INDEPENDENT BUILDER</span>
+                <span>INDIA · AVAILABLE WORLDWIDE</span>
+              </p>
+            </div>
+
+            <div className="home__identity">
+              <p className="home__eyebrow">HELLO, I&apos;M</p>
+              <h2>Ankit <em>Patel</em></h2>
+              <p>
+                Full-stack developer building intelligent applications with
+                thoughtful design and dependable engineering.
+              </p>
+              <div className="home__actions">
+                <a
+                  className="home__cta"
+                  href="/about"
+                  onClick={handleInternalNavigation}
+                >
+                  More about me <span aria-hidden="true">↗</span>
+                </a>
+                <a className="home__email" href="mailto:ankitpatel887399@gmail.com">
+                  Say hello <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <nav className="home__quicklinks" aria-label="Portfolio highlights">
+            <a href="/work" onClick={handleInternalNavigation}>
+              <span className="home__quicklink-label"><i className="home__dot home__dot--green" /> SELECTED WORK</span>
+              <strong>Three projects, built with purpose</strong>
+              <span className="home__quicklink-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="/work" onClick={handleInternalNavigation}>
+              <span className="home__quicklink-label"><i className="home__dot home__dot--orange" /> CURRENT FOCUS</span>
+              <strong>Keythm · a better typing experience</strong>
+              <span className="home__quicklink-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="/#certifications" onClick={handleInternalNavigation}>
+              <span className="home__quicklink-label"><i className="home__dot home__dot--blue" /> ALWAYS LEARNING</span>
+              <strong>Cloud, frontend, and system design</strong>
+              <span className="home__quicklink-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="mailto:ankitpatel887399@gmail.com">
+              <span className="home__quicklink-label"><i className="home__dot home__dot--pink" /> REACH OUT</span>
+              <strong>Start a conversation</strong>
+              <span className="home__quicklink-arrow" aria-hidden="true">↗</span>
+            </a>
+          </nav>
         </div>
-      </div>
+      </section>
 
-      {/* bottom curved horizon glow */}
-      <svg
-        className="home__horizon"
-        viewBox="0 0 1600 220"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M0,220 C300,20 1300,20 1600,220 L1600,220 L0,220 Z"
-          fill="url(#horizonFill)"
-        />
-        <path
-          d="M0,220 C300,20 1300,20 1600,220"
-          fill="none"
-          stroke="url(#horizonLine)"
-          strokeWidth="3"
-        />
-        <defs>
-          <linearGradient id="horizonLine" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-            <stop offset="50%" stopColor="rgba(255,255,255,0.9)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-          </linearGradient>
-          <linearGradient id="horizonFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="rgba(120,90,255,0.15)" />
-            <stop offset="100%" stopColor="rgba(0,0,0,0)" />
-          </linearGradient>
-        </defs>
-      </svg>
-      
-    </section>
-
-    <section className="bento">
+      <section className="bento">
       {/* ---------- top row ---------- */}
       <div className="bento__row bento__row--top">
-        {/* Let's build together */}
+        {/* How I work */}
         <div className="bento-card bento-card--team">
-          <div className="orbit">
-            <div className="orbit__ring" />
-            <img
-              className="orbit__avatar orbit__avatar--center"
-              src="https://i.pravatar.cc/150?img=12"
-              alt="me"
-            />
-            <img
-              className="orbit__avatar orbit__avatar--1"
-              src="https://i.pravatar.cc/100?img=5"
-              alt=""
-            />
-            <img
-              className="orbit__avatar orbit__avatar--2"
-              src="https://i.pravatar.cc/100?img=8"
-              alt=""
-            />
-            <img
-              className="orbit__avatar orbit__avatar--3"
-              src="https://i.pravatar.cc/100?img=15"
-              alt=""
-            />
-            <img
-              className="orbit__avatar orbit__avatar--4"
-              src="https://i.pravatar.cc/100?img=33"
-              alt=""
-            />
+          <div className="build-visual" aria-hidden="true">
+            <svg viewBox="0 0 620 250" fill="none">
+              <path className="build-visual__plane" d="m42 171 247-116 287 104-246 77L42 171Z" />
+              <path className="build-visual__edge" d="m42 171 1 24 287 46v-24" />
+              <path className="build-visual__edge" d="m330 241 246-77v-18" />
+              <path className="build-visual__screen" d="m183 77 119-56 120 44-119 58-120-46Z" />
+              <path className="build-visual__screen" d="m183 77 1 69 119 49V123" />
+              <path className="build-visual__screen" d="m303 123 119-58v68l-119 62v-72Z" />
+              <path className="build-visual__detail" d="m215 77 61-29m-42 41 61-29m16 53 73-36m-72 52 73-36" />
+              <path className="build-visual__edge" d="m303 196-19 20 52 9 18-21m-35-81v44" />
+              <path className="build-visual__edge" d="m111 162 95-45m-74 55 95-45m-70 57 94-45" />
+              <circle className="build-visual__node" cx="502" cy="71" r="5" />
+              <circle className="build-visual__node" cx="124" cy="59" r="4" />
+              <path className="build-visual__detail" d="M473 42h46m-23-23v46M88 46h24m-12-12v24" />
+            </svg>
           </div>
  
-          <p className="bento-eyebrow bento-eyebrow--accent">
-            LET'S BUILD TOGETHER
-          </p>
+          <p className="bento-eyebrow bento-eyebrow--accent">HOW I WORK</p>
           <div className="bento-card__footer">
             <h3 className="bento-heading">
-              Clear communication, fast iterations, no surprises
+              Thoughtful engineering, fast iterations, no surprises
             </h3>
-            <button className="bento-arrow" aria-label="Contact me">
+            <a
+              className="bento-arrow"
+              href="mailto:ankitpatel887399@gmail.com"
+              aria-label="Contact me"
+            >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M5 12h14M13 6l6 6-6 6"
@@ -220,7 +382,7 @@ export default function Home() {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
+            </a>
           </div>
         </div>
  
@@ -229,18 +391,13 @@ export default function Home() {
           <p className="bento-eyebrow">TECH STACK</p>
           <h3 className="bento-heading">The stack behind everything I ship</h3>
  
-          <div className="pill-carousel">
-            <div className="pill-carousel-track">
-              {TECH_STACK.concat(TECH_STACK).map((item, index) => (
-                <span className="pill" key={`${item.name}-${index}`}>
-                  <span className="pill__icon">{item.icon}</span>
-                  {item.name}
-                </span>
-              ))}
-            </div>
-            <div className="pill-magnifier">
-              <div className="pill-magnifier-ring" />
-            </div>
+          <div className="tech-stack-grid">
+            {TECH_STACK.map((item) => (
+              <span className="tech-stack-chip" key={item.name}>
+                <span aria-hidden="true">{item.icon}</span>
+                {item.name}
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -297,8 +454,8 @@ export default function Home() {
               </span>
             ))}
           </div>
-          <p className="bento-eyebrow">USES</p>
-          <h3 className="bento-heading">Check out my favorite tools</h3>
+          <p className="bento-eyebrow">WORKSTATION</p>
+          <h3 className="bento-heading">Tools I build with every day</h3>
         </div>
       </div>
     </section>
