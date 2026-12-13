@@ -271,10 +271,10 @@ export default function Home() {
             <div className="home__portrait-gallery">
               <BounceCards
                 images={[photo, photo, photo, photo, photo]}
-                containerWidth={500}
-                containerHeight={290}
-                cardSize={190}
-                spread={40}
+                containerWidth={700}
+                containerHeight={340}
+                cardSize={250}
+                spread={65}
                 rotation={10}
                 arc={0}
                 pushDistance={44}

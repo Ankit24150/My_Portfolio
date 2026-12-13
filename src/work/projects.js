@@ -12,7 +12,7 @@ export const PROJECTS = [
       "Neural VTON Model Training Pipeline.",
       "Human Parsing & Garment Agnostic Representation.",
       "Cloth Warping Module (Geometric Matching Network - GMN)",
-      "Pose Estimation Module (OpenPose)",
+      "Pose Estimation Module (OpenPose)",  
       "High-Precision Garment Segmentation (DeepLabV3+)",
       "AI-Powered Virtual Try-On (VTON) Platform",
     ],

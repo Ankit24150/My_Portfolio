@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./BounceCards.css";
 
 export default function BounceCards({
@@ -23,9 +23,40 @@ export default function BounceCards({
   const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [hasEntered, setHasEntered] = useState(false);
+  const [layoutSpread, setLayoutSpread] = useState(spread);
   const midpoint = (images.length - 1) / 2;
   const transitionDuration = `${500 + bounciness * 180}ms`;
   const transitionEasing = `cubic-bezier(0.2, ${0.9 + bounciness * 0.65}, 0.3, 1)`;
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    const updateSpread = () => {
+      const card = container.querySelector(".bounce-cards__card");
+      if (!card || images.length < 2) {
+        setLayoutSpread(0);
+        return;
+      }
+
+      const cardSize = Number.parseFloat(getComputedStyle(card).width);
+      const angle = Math.abs(rotation * midpoint) * (Math.PI / 180);
+      const rotatedCardSize = cardSize * (Math.cos(angle) + Math.sin(angle));
+      const pushMargin = pushDistance * 0.4;
+      const availableSpread = Math.max(
+        0,
+        (container.clientWidth - rotatedCardSize - pushMargin * 2) / (images.length - 1),
+      );
+
+      setLayoutSpread(Math.min(spread, availableSpread));
+    };
+
+    updateSpread();
+    const observer = new ResizeObserver(updateSpread);
+    observer.observe(container);
+
+    return () => observer.disconnect();
+  }, [images.length, midpoint, pushDistance, rotation, spread]);
 
   const handlePointerMove = (event) => {
     if (!enableHover || !containerRef.current) return;
@@ -80,9 +111,9 @@ export default function BounceCards({
           : Math.sign(relativeIndex - (activeIndex - midpoint)) * pushDistance * 0.4;
         const cardRotation = active ? 0 : relativeIndex * rotation;
         const cardY = -arc * (1 - (relativeIndex / Math.max(midpoint, 1)) ** 2);
-        const restTransform = `translate(-50%, -50%) translate3d(${relativeIndex * spread + push}px, ${cardY + (active ? -18 : 0)}px, 0) rotate(${cardRotation}deg) scale(${active ? hoverScale : 1})`;
+        const restTransform = `translate(-50%, -50%) translate3d(${relativeIndex * layoutSpread + push}px, ${cardY + (active ? -18 : 0)}px, 0) rotate(${cardRotation}deg) scale(${active ? hoverScale : 1})`;
         const startTransform = `translate(-50%, -50%) translate3d(0, 20px, 0) rotate(${relativeIndex * rotation * 0.6}deg) scale(0.82)`;
-        const bounceTransform = `translate(-50%, -50%) translate3d(${relativeIndex * spread}px, ${cardY - 5}px, 0) rotate(${relativeIndex * rotation}deg) scale(1.04)`;
+        const bounceTransform = `translate(-50%, -50%) translate3d(${relativeIndex * layoutSpread}px, ${cardY - 5}px, 0) rotate(${relativeIndex * rotation}deg) scale(1.04)`;
 
         return (
           <div

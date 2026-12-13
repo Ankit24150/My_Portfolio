@@ -1390,8 +1390,8 @@
 .home__portrait-gallery {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  min-height: 290px;
+  max-width: 700px;
+  min-height: 340px;
   margin: 0;
 }
 
